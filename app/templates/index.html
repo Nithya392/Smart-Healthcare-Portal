@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCare | Your Health, Our Priority</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/patient.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span>Smart</span>Care
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#doctors">Find Doctors</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="auth/login.html">Login</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-primary-custom" href="auth/register.html">
+                            Book Appointment
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 hero-content">
+                    <span class="hero-tag">YOUR HEALTH, OUR PRIORITY</span>
+
+                    <h1>
+                        Your Health,<br>
+                        <span>Our Priority.</span>
+                    </h1>
+
+                    <p>
+                        Experience smarter healthcare with easy doctor appointments,
+                        accessible medical records, and personalized patient care.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="auth/register.html" class="btn btn-primary-custom">
+                            Get Started
+                        </a>
+
+                        <a href="#services" class="btn btn-outline-custom">
+                            Explore Services
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85"
+                        alt="Doctor"
+                        class="img-fluid">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- DOCTOR SEARCH -->
+    <section class="search-section" id="doctors">
+        <div class="container">
+            <div class="search-card">
+
+                <div class="text-center mb-4">
+                    <h2>Find the Right Doctor</h2>
+                    <p>Search for experienced doctors and book your appointment.</p>
+                </div>
+
+                <form action="patient/doctors.html" method="GET">
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <label for="doctorName" class="form-label">
+                                Doctor Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="doctorName"
+                                name="name"
+                                placeholder="Enter doctor name">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="specialization" class="form-label">
+                                Specialization
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="specialization"
+                                name="specialization">
+
+                                <option value="">Select specialization</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="General Medicine">General Medicine</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="department" class="form-label">
+                                Department
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="department"
+                                name="department">
+
+                                <option value="">Select department</option>
+                                <option value="General">General</option>
+                                <option value="Dental">Dental</option>
+                                <option value="Heart">Heart</option>
+                                <option value="Child Care">Child Care</option>
+                                <option value="Emergency">Emergency</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-primary-custom">
+                                Search Doctors
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+        <div class="container">
+
+            <div class="section-heading text-center">
+                <span>WHAT WE OFFER</span>
+                <h2>Healthcare Made Simpler</h2>
+                <p>Everything you need for a better healthcare experience.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">🩺</div>
+                        <h4>Find Doctors</h4>
+                        <p>
+                            Discover qualified doctors based on their
+                            specialization and department.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">📅</div>
+                        <h4>Easy Booking</h4>
+                        <p>
+                            Schedule appointments conveniently
+                            without unnecessary waiting.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h4>Medical Records</h4>
+                        <p>
+                            Access and manage your medical
+                            information in one place.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">💊</div>
+                        <h4>Prescriptions</h4>
+                        <p>
+                            Keep track of prescriptions and
+                            important treatment information.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <img
+                        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85"
+                        alt="Healthcare professionals"
+                        class="img-fluid about-image">
+                </div>
+
+                <div class="col-lg-6 about-content">
+                    <span>ABOUT SMARTCARE</span>
+
+                    <h2>Making Healthcare Accessible for Everyone</h2>
+
+                    <p>
+                        SmartCare is designed to simplify the healthcare
+                        experience by connecting patients with doctors
+                        through a convenient digital platform.
+                    </p>
+
+                    <p>
+                        From discovering doctors to managing appointments
+                        and accessing medical records, our goal is to make
+                        healthcare management easier and more accessible.
+                    </p>
+
+                    <a href="auth/register.html" class="btn btn-primary-custom">
+                        Join SmartCare
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-6">
+                    <h3>SmartCare</h3>
+                    <p>Your Health, Our Priority.</p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <p>© 2026 SmartCare. All Rights Reserved.</p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="../static/js/patient.js"></script>
+
+</body>
+</html>
