@@ -139,3 +139,124 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+// =====================================
+// PATIENT PROFILE MANAGEMENT
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const profileForm = document.getElementById("profileForm");
+
+    if (!profileForm) {
+        return;
+    }
+
+    const nameInput = document.getElementById("profileName");
+    const phoneInput = document.getElementById("profilePhone");
+    const dobInput = document.getElementById("profileDob");
+    const profileMessage = document.getElementById("profileMessage");
+
+    const today = new Date();
+
+    const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dobInput.max = localToday;
+
+    function showProfileMessage(message, type) {
+
+        profileMessage.textContent = message;
+        profileMessage.className = "profile-message " + type;
+        profileMessage.hidden = false;
+    }
+
+    function updateProfileDisplay(name) {
+
+        const initials = name
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(function (word) {
+                return word.charAt(0).toUpperCase();
+            })
+            .join("");
+
+        document.getElementById("profileDisplayName").textContent = name;
+
+        document.getElementById("profileHeading").textContent = name;
+
+        document.getElementById("profileInitials").textContent = initials;
+
+        document.getElementById("profileLargeInitials").textContent = initials;
+    }
+
+    profileForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const dob = dobInput.value;
+
+        if (name.length < 2) {
+
+            showProfileMessage(
+                "Please enter a valid full name.",
+                "error"
+            );
+
+            nameInput.focus();
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(phone)) {
+
+            showProfileMessage(
+                "Please enter a valid 10-digit phone number.",
+                "error"
+            );
+
+            phoneInput.focus();
+            return;
+        }
+
+        if (dob && dob > localToday) {
+
+            showProfileMessage(
+                "Date of birth cannot be in the future.",
+                "error"
+            );
+
+            dobInput.focus();
+            return;
+        }
+
+        nameInput.value = name;
+
+        updateProfileDisplay(name);
+
+        showProfileMessage(
+            "Profile updated for this preview. Permanent saving requires backend integration.",
+            "success"
+        );
+    });
+
+    profileForm.addEventListener("input", function () {
+        profileMessage.hidden = true;
+    });
+
+    profileForm.addEventListener("reset", function () {
+
+        setTimeout(function () {
+
+            updateProfileDisplay(nameInput.value);
+
+            profileMessage.hidden = true;
+
+        }, 0);
+    });
+
+});
