@@ -32,8 +32,7 @@
             <h3>Appointment Details</h3>
             <p class="booking-muted">Please provide the details below.</p>
 
-            <form id="appointmentForm">
-
+<form id="appointmentForm" novalidate></form>
                 <div class="mb-3">
                     <label for="patientName" class="form-label">Patient Name</label>
                     <input type="text" id="patientName" class="form-control"
@@ -87,11 +86,14 @@
                 </div>
 
                 <button type="submit" class="booking-submit">
-                    Confirm Appointment →
-                </button>
+Submit Appointment Request →                </button>
 
-                <div id="bookingMessage" class="booking-message" hidden></div>
-
+<div id="bookingMessage"
+     class="form-feedback"
+     role="status"
+     aria-live="polite"
+     hidden>
+</div>
             </form>
         </section>
 
