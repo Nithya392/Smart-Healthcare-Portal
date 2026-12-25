@@ -260,3 +260,276 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+
+// =====================================
+// APPOINTMENT HISTORY MANAGEMENT
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const historyList = document.getElementById("historyList");
+
+    if (!historyList) {
+        return;
+    }
+
+    const historySearch = document.getElementById("historySearch");
+    const historyCount = document.getElementById("historyCount");
+    const historyEmpty = document.getElementById("historyEmpty");
+
+    const filterButtons = document.querySelectorAll(".history-filter");
+
+    const clearFilters = document.getElementById("clearHistoryFilters");
+
+    let activeFilter = "all";
+
+    // Generate demonstration dates relative to today.
+    function demoDate(offset) {
+
+        const date = new Date();
+
+        date.setDate(date.getDate() + offset);
+
+        return new Intl.DateTimeFormat("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        }).format(date);
+    }
+
+    // Fictional records for frontend testing only.
+    // Replace with authenticated backend API data during integration.
+
+    const appointments = [
+        {
+            id: "APT-1001",
+            doctor: "Dr. Sharma",
+            specialization: "Cardiology",
+            date: demoDate(3),
+            time: "10:00 AM",
+            status: "Confirmed",
+            category: "upcoming"
+        },
+        {
+            id: "APT-1002",
+            doctor: "Dr. Priya",
+            specialization: "Dermatology",
+            date: demoDate(5),
+            time: "11:30 AM",
+            status: "Pending",
+            category: "upcoming"
+        },
+        {
+            id: "APT-1003",
+            doctor: "Dr. Kumar",
+            specialization: "General Medicine",
+            date: demoDate(-5),
+            time: "09:00 AM",
+            status: "Completed",
+            category: "completed"
+        },
+        {
+            id: "APT-1004",
+            doctor: "Dr. Rao",
+            specialization: "Neurology",
+            date: demoDate(-7),
+            time: "02:00 PM",
+            status: "Cancelled",
+            category: "cancelled"
+        }
+    ];
+
+    function updateStatistics() {
+
+        document.getElementById("historyTotal").textContent =
+            appointments.length;
+
+        document.getElementById("historyUpcoming").textContent =
+            appointments.filter(function (appointment) {
+                return appointment.category === "upcoming";
+            }).length;
+
+        document.getElementById("historyCompleted").textContent =
+            appointments.filter(function (appointment) {
+                return appointment.category === "completed";
+            }).length;
+
+        document.getElementById("historyCancelled").textContent =
+            appointments.filter(function (appointment) {
+                return appointment.category === "cancelled";
+            }).length;
+    }
+
+    function createTextElement(tag, className, text) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        element.textContent = text;
+
+        return element;
+    }
+
+    function createAppointmentCard(appointment) {
+
+        const card = document.createElement("article");
+
+        card.className = "history-record";
+
+        const avatar = createTextElement(
+            "div",
+            "history-doctor-avatar",
+            "\u2695"
+        );
+
+        avatar.setAttribute("aria-hidden", "true");
+
+        const info = document.createElement("div");
+
+        info.className = "history-record-info";
+
+        info.appendChild(
+            createTextElement("h5", "", appointment.doctor)
+        );
+
+        info.appendChild(
+            createTextElement("p", "", appointment.specialization)
+        );
+
+        info.appendChild(
+            createTextElement("small", "", appointment.id)
+        );
+
+        const dateInfo = document.createElement("div");
+
+        dateInfo.className = "history-record-date";
+
+        dateInfo.appendChild(
+            createTextElement("strong", "", appointment.date)
+        );
+
+        dateInfo.appendChild(
+            createTextElement("span", "", appointment.time)
+        );
+
+        const allowedStatuses = [
+            "confirmed",
+            "pending",
+            "completed",
+            "cancelled"
+        ];
+
+        const status = appointment.status.toLowerCase();
+
+        const statusClass = allowedStatuses.includes(status)
+            ? status
+            : "";
+
+        const badge = createTextElement(
+            "span",
+            "status-badge " + statusClass,
+            appointment.status
+        );
+
+        card.appendChild(avatar);
+        card.appendChild(info);
+        card.appendChild(dateInfo);
+        card.appendChild(badge);
+
+        return card;
+    }
+
+    function renderAppointments() {
+
+        const searchValue = historySearch.value
+            .trim()
+            .toLowerCase();
+
+        const filteredAppointments = appointments.filter(
+            function (appointment) {
+
+                const matchesFilter =
+                    activeFilter === "all" ||
+                    appointment.category === activeFilter;
+
+                const searchableText = [
+                    appointment.id,
+                    appointment.doctor,
+                    appointment.specialization,
+                    appointment.status
+                ].join(" ").toLowerCase();
+
+                const matchesSearch =
+                    searchableText.includes(searchValue);
+
+                return matchesFilter && matchesSearch;
+            }
+        );
+
+        historyList.replaceChildren();
+
+        filteredAppointments.forEach(function (appointment) {
+
+            historyList.appendChild(
+                createAppointmentCard(appointment)
+            );
+        });
+
+        historyCount.textContent =
+            filteredAppointments.length +
+            (filteredAppointments.length === 1
+                ? " appointment found"
+                : " appointments found");
+
+        historyEmpty.hidden =
+            filteredAppointments.length !== 0;
+    }
+
+    function selectFilter(filter) {
+
+        activeFilter = filter;
+
+        filterButtons.forEach(function (button) {
+
+            const selected =
+                button.dataset.filter === filter;
+
+            button.classList.toggle("active", selected);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(selected)
+            );
+        });
+
+        renderAppointments();
+    }
+
+    filterButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            selectFilter(button.dataset.filter);
+        });
+    });
+
+    historySearch.addEventListener(
+        "input",
+        renderAppointments
+    );
+
+    clearFilters.addEventListener("click", function () {
+
+        historySearch.value = "";
+
+        selectFilter("all");
+    });
+
+    updateStatistics();
+    renderAppointments();
+
+});

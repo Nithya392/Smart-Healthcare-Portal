@@ -1310,3 +1310,186 @@ body {
         width: 100%;
     }
 }
+
+
+/* =====================================
+   APPOINTMENT HISTORY PAGE
+===================================== */
+
+.history-panel {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 30px;
+}
+
+.history-header {
+    flex-wrap: wrap;
+}
+
+.history-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.history-filter {
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #64748B;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.history-filter:hover,
+.history-filter.active {
+    background: #E6F7F5;
+    color: #0D9488;
+    border-color: #0D9488;
+}
+
+.history-search {
+    margin-bottom: 20px;
+}
+
+.history-result-count {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.history-record {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background: #FFFFFF;
+    transition: 0.2s;
+}
+
+.history-record:hover {
+    border-color: #0D9488;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.history-doctor-avatar {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #E6F7F5;
+    color: #0D9488;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.history-record-info {
+    flex: 1;
+    min-width: 150px;
+}
+
+.history-record-info h5 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.history-record-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.history-record-info small {
+    color: #64748B;
+    font-size: 11px;
+}
+
+.history-record-date {
+    font-size: 13px;
+    color: #334155;
+    min-width: 130px;
+}
+
+.history-record-date strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.history-record .status-badge {
+    min-width: 90px;
+    text-align: center;
+}
+
+.status-badge.completed {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.status-badge.cancelled {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.history-empty {
+    padding: 45px 20px;
+    text-align: center;
+    border: 1px dashed #CBD5E1;
+    border-radius: 12px;
+}
+
+.history-empty-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.history-empty h5 {
+    font-weight: 700;
+}
+
+.history-empty p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .history-panel {
+        padding: 18px;
+    }
+
+    .history-header > a {
+        width: 100%;
+    }
+
+    .history-filter {
+        flex: 1 1 40%;
+        padding: 10px;
+    }
+
+    .history-record {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .history-record-date {
+        flex: 1;
+    }
+
+    .history-doctor-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+}
