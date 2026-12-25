@@ -1,6 +1,7 @@
-document.addEventListener("DOMContentLoaded", function() {
 
-    // Doctor search and specialization filter
+document.addEventListener("DOMContentLoaded", function () {
+
+    // 1. Doctor search and specialization filter
     const doctorSearch = document.getElementById("doctorSearch");
     const specializationFilter = document.getElementById("specializationFilter");
     const searchDoctors = document.getElementById("searchDoctors");
@@ -14,11 +15,12 @@ document.addEventListener("DOMContentLoaded", function() {
             const doctors = document.querySelectorAll(".doctor-item");
             let visibleCount = 0;
 
-            doctors.forEach(function(doctor) {
-                const name = doctor.dataset.name.toLowerCase();
-                const specialization = doctor.dataset.specialization.toLowerCase();
+            doctors.forEach(function (doctor) {
+                const name = (doctor.dataset.name || "").toLowerCase();
+                const specialization = (doctor.dataset.specialization || "").toLowerCase();
 
                 const matchesName = name.includes(searchValue);
+
                 const matchesSpecialization =
                     !selectedSpecialization ||
                     specialization === selectedSpecialization;
@@ -27,74 +29,111 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 doctor.style.display = visible ? "" : "none";
 
-                if (visible) visibleCount++;
-            
-    // Appointment booking form validation
+                if (visible) {
+                    visibleCount++;
+                }
+            });
+
+            const doctorCount = document.getElementById("doctorCount");
+            const noDoctors = document.getElementById("noDoctors");
+
+            if (doctorCount) {
+                doctorCount.textContent =
+                    visibleCount +
+                    (visibleCount === 1 ? " Doctor Found" : " Doctors Found");
+            }
+
+            if (noDoctors) {
+                noDoctors.hidden = visibleCount !== 0;
+            }
+        }
+
+        searchDoctors.addEventListener("click", function (event) {
+            event.preventDefault();
+            filterDoctors();
+        });
+
+        doctorSearch.addEventListener("input", filterDoctors);
+        specializationFilter.addEventListener("change", filterDoctors);
+
+        filterDoctors();
+    }
+
+
+    // 2. Appointment booking form validation
     const appointmentForm = document.getElementById("appointmentForm");
+    const dateInput = document.getElementById("appointmentDate");
 
-    if (appointmentForm) {
-        const dateInput = document.getElementById("appointmentDate");
+    if (appointmentForm && dateInput) {
 
-        // Prevent selection of past dates
         const today = new Date();
+
         const localToday = new Date(
             today.getTime() - today.getTimezoneOffset() * 60000
         ).toISOString().split("T")[0];
 
         dateInput.min = localToday;
 
-        appointmentForm.addEventListener("submit", function(event) {
+        appointmentForm.addEventListener("submit", function (event) {
+
             event.preventDefault();
 
-            const doctor = document.getElementById("doctorSelect").value;
+            const doctorSelect = document.getElementById("doctorSelect");
+            const timeInput = document.getElementById("appointmentTime");
+
+            if (!doctorSelect || !timeInput) {
+                console.error("Appointment form fields are missing.");
+                return;
+            }
+
+            const doctor = doctorSelect.value;
             const date = dateInput.value;
-            const time = document.getElementById("appointmentTime").value;
+            const time = timeInput.value;
 
             if (!doctor || !date || !time) {
                 alert("Please complete all required appointment details.");
                 return;
             }
 
+            if (date < localToday) {
+                alert("Please select today or a future date.");
+                return;
+            }
+
             const message = document.getElementById("bookingMessage");
 
-            message.textContent =
-                "Your appointment request for " + doctor +
-                " on " + date + " at " + time +
-                " has been prepared. Database booking will be enabled after backend integration.";
+            if (message) {
+                message.textContent =
+                    "Your appointment request for " + doctor +
+                    " on " + date + " at " + time +
+                    " has been prepared. Database booking will be enabled after backend integration.";
 
-            message.hidden = false;
+                message.hidden = false;
+            }
         });
     }
-});
-
-            document.getElementById("doctorCount").textContent =
-                visibleCount + (visibleCount === 1 ? " Doctor Found" : " Doctors Found");
-
-            document.getElementById("noDoctors").hidden = visibleCount !== 0;
-        }
-
-        searchDoctors.addEventListener("click", filterDoctors);
-
-        doctorSearch.addEventListener("input", filterDoctors);
-
-        specializationFilter.addEventListener("change", filterDoctors);
-    }
 
 
-    // Your existing JavaScript code goes here
-
-
-    // Registration password confirmation
+    // 3. Registration password confirmation
     const registrationForm = document.getElementById("registrationForm");
 
     if (registrationForm) {
-        registrationForm.addEventListener("submit", function(event) {
-            const password = document.getElementById("password").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
 
-            if (password !== confirmPassword) {
+        registrationForm.addEventListener("submit", function (event) {
+
+            const password = document.getElementById("password");
+            const confirmPassword = document.getElementById("confirmPassword");
+
+            if (!password || !confirmPassword) {
+                event.preventDefault();
+                console.error("Registration password fields are missing.");
+                return;
+            }
+
+            if (password.value !== confirmPassword.value) {
                 event.preventDefault();
                 alert("Passwords do not match. Please try again.");
+                confirmPassword.focus();
             }
         });
     }
