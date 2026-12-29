@@ -437,3 +437,47 @@ def get_patient_profile(
         "phone": patient.phone,
         "address": patient.address
     }
+
+
+# PATIENT APPOINTMENT HISTORY
+@app.get("/api/appointments/me")
+def get_my_appointments(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    if user.role != "patient":
+        raise HTTPException(
+            status_code=403,
+            detail="Access denied"
+        )
+
+    patient = db.query(Patient).filter(
+        Patient.user_id == user.user_id
+    ).first()
+
+    if not patient:
+        raise HTTPException(
+            status_code=404,
+            detail="Patient not found"
+        )
+
+    appointments = db.query(Appointment).filter(
+        Appointment.patient_id == patient.patient_id
+    ).order_by(
+        Appointment.appointment_date.desc(),
+        Appointment.appointment_time.desc()
+    ).all()
+
+    return [
+        {
+            "appointment_id": a.appointment_id,
+            "patient_id": a.patient_id,
+            "doctor_id": a.doctor_id,
+            "appointment_date": str(a.appointment_date),
+            "appointment_time": str(a.appointment_time),
+            "reason": a.reason,
+            "status": a.status
+        }
+        for a in appointments
+    ]
+
