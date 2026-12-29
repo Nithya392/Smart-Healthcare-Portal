@@ -74,10 +74,7 @@
 
         </header>
 
-        <div class="alert alert-info" role="note">
-            Frontend preview: These are fictional appointment records.
-            Actual patient appointments will be loaded after backend integration.
-        </div>
+        <div class="alert alert-info" role="status">Appointment history is not available from the backend yet. Bookings are saved by the backend, but this page cannot retrieve them until Member 3 adds a history endpoint.</div>
 
         <!-- APPOINTMENT STATISTICS -->
         <section class="row g-3 dashboard-stats">
@@ -86,7 +83,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">&#9635;</span>
                     <p>Total Appointments</p>
-                    <h3 id="historyTotal">0</h3>
+                    <h3 id="historyTotal">—</h3>
                     <small>All appointments</small>
                 </div>
             </div>
@@ -95,7 +92,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">&#9719;</span>
                     <p>Upcoming</p>
-                    <h3 id="historyUpcoming">0</h3>
+                    <h3 id="historyUpcoming">—</h3>
                     <small>Scheduled consultations</small>
                 </div>
             </div>
@@ -104,7 +101,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">&#10003;</span>
                     <p>Completed</p>
-                    <h3 id="historyCompleted">0</h3>
+                    <h3 id="historyCompleted">—</h3>
                     <small>Finished consultations</small>
                 </div>
             </div>
@@ -113,7 +110,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">&#10005;</span>
                     <p>Cancelled</p>
-                    <h3 id="historyCancelled">0</h3>
+                    <h3 id="historyCancelled">—</h3>
                     <small>Cancelled bookings</small>
                 </div>
             </div>

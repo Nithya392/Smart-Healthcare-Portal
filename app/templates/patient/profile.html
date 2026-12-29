@@ -61,13 +61,13 @@
         <header class="dashboard-header">
             <div>
                 <h4>My Profile</h4>
-                <p>Manage your personal and contact information.</p>
+                <p>View your personal and contact information.</p>
             </div>
 
             <div class="patient-avatar">
-                <span id="profileInitials">DP</span>
+                <span id="profileInitials">—</span>
                 <div>
-                    <strong id="profileDisplayName">Demo Patient</strong>
+                    <strong id="profileDisplayName">Loading…</strong>
                     <small>Patient</small>
                 </div>
             </div>
@@ -77,34 +77,31 @@
         <section class="profile-summary">
 
             <div class="profile-avatar-large" id="profileLargeInitials">
-                DP
+                —
             </div>
 
             <div>
                 <span class="section-tag">PATIENT ACCOUNT</span>
-                <h2 id="profileHeading">Demo Patient</h2>
+                <h2 id="profileHeading">Loading…</h2>
                 <p>Manage your healthcare profile.</p>
-                <span class="profile-demo-badge">Frontend Preview</span>
+                <span class="profile-demo-badge">Read-only profile</span>
             </div>
 
         </section>
 
         <!-- DEMO NOTICE -->
-        <div class="alert alert-info mt-4" role="note">
-            This is a demonstration profile. Changes are temporary
-            until backend integration is completed.
-            Please use fictional information only.
-        </div>
+        <div class="alert alert-info mt-4" role="note">Profile updates are unavailable until the backend provides a save endpoint. Only age is returned; date of birth and blood group are not stored by this backend.</div>
 
         <!-- PROFILE FORM -->
         <section class="profile-card">
 
             <div class="profile-card-heading">
                 <h4>Personal Information</h4>
-                <p>Update your profile details below.</p>
+                <p>Details retrieved from your patient account.</p>
             </div>
 
             <form id="profileForm">
+                <fieldset disabled>
 
                 <div class="row g-3">
 
@@ -117,7 +114,7 @@
                                id="profileName"
                                name="full_name"
                                class="form-control"
-                               value="Demo Patient"
+                               value=""
                                minlength="2"
                                maxlength="100"
                                required>
@@ -132,7 +129,7 @@
                                id="profileEmail"
                                name="email"
                                class="form-control"
-                               value="patient@example.com"
+                               value=""
                                maxlength="254"
                                required>
                     </div>
@@ -155,12 +152,12 @@
 
                     <div class="col-md-6">
                         <label for="profileDob" class="form-label">
-                            Date of Birth
+                            Age
                         </label>
 
-                        <input type="date"
-                               id="profileDob"
-                               name="date_of_birth"
+                        <input type="number"
+                               id="profileAge"
+                               name="age"
                                class="form-control">
                     </div>
 
@@ -222,17 +219,7 @@
 
                 </div>
 
-                <div class="profile-actions">
-
-                    <button type="submit" class="btn btn-primary-custom">
-                        Save Changes
-                    </button>
-
-                    <button type="reset" class="btn btn-outline-custom">
-                        Reset
-                    </button>
-
-                </div>
+                
 
                 <div id="profileMessage"
                      class="profile-message"
@@ -241,6 +228,7 @@
                      hidden>
                 </div>
 
+            </fieldset>
             </form>
 
         </section>

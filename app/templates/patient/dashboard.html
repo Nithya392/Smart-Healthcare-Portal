@@ -29,8 +29,8 @@
 
         <p class="sidebar-label mt-4">ACCOUNT</p>
         <a href="profile.html" class="sidebar-link">♙ My Profile</a>
-        <a href="#" class="sidebar-link">▤ Medical Records</a>
-        <a href="#" class="sidebar-link">✚ Prescriptions</a>
+        <span class="sidebar-link" aria-disabled="true">▤ Medical Records (pending)</span>
+        <span class="sidebar-link" aria-disabled="true">✚ Prescriptions (pending)</span>
         <a href="../auth/login.html" class="sidebar-link logout-link">↪ Logout</a>
     </aside>
 
@@ -44,9 +44,9 @@
             </div>
 
             <div class="patient-avatar">
-                <span>NK</span>
+                <span id="dashboardInitials">—</span>
                 <div>
-                    <strong>Neha K.</strong>
+                    <strong id="dashboardName">Loading…</strong>
                     <small>Patient</small>
                 </div>
             </div>
@@ -65,13 +65,14 @@
             <div class="welcome-symbol">✚</div>
         </section>
 
+        <div id="dashboardMessage" class="alert alert-info" role="status">Appointment totals and medical records await backend APIs.</div>
         <!-- STATISTICS -->
         <section class="row g-3 dashboard-stats">
             <div class="col-sm-6 col-xl-3">
                 <div class="stat-card">
                     <span class="stat-icon">▣</span>
                     <p>Total Appointments</p>
-                    <h3>08</h3>
+                    <h3>—</h3>
                     <small>All your bookings</small>
                 </div>
             </div>
@@ -80,7 +81,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">◷</span>
                     <p>Upcoming</p>
-                    <h3>02</h3>
+                    <h3>—</h3>
                     <small>Scheduled visits</small>
                 </div>
             </div>
@@ -89,7 +90,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">✓</span>
                     <p>Completed</p>
-                    <h3>05</h3>
+                    <h3>—</h3>
                     <small>Completed visits</small>
                 </div>
             </div>
@@ -98,7 +99,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">♙</span>
                     <p>Medical Records</p>
-                    <h3>03</h3>
+                    <h3>—</h3>
                     <small>Available records</small>
                 </div>
             </div>
@@ -114,25 +115,7 @@
       <a href="appointment-history.html">View All →</a>
             </div>
 
-            <div class="appointment-card">
-                <div class="doctor-avatar">👩‍⚕️</div>
-                <div class="appointment-info">
-                    <h5>Dr. Ananya Sharma</h5>
-                    <p>Cardiologist</p>
-                    <small>22 December 2026 · 10:30 AM</small>
-                </div>
-                <span class="status-badge confirmed">Confirmed</span>
-            </div>
-
-            <div class="appointment-card">
-                <div class="doctor-avatar">👨‍⚕️</div>
-                <div class="appointment-info">
-                    <h5>Dr. Rahul Mehta</h5>
-                    <p>Dermatologist</p>
-                    <small>26 December 2026 · 02:00 PM</small>
-                </div>
-                <span class="status-badge pending">Pending</span>
-            </div>
+            <p class="text-muted">Live appointment history is not available yet. Book an appointment from the doctor list.</p>
         </section>
 
         <!-- QUICK ACTIONS -->
@@ -162,10 +145,10 @@
                 </div>
 
                 <div class="col-md-4">
-                    <a href="#" class="quick-action">
+                    <a href="profile.html" class="quick-action">
                         <span>▤</span>
-                        <h6>Medical Records</h6>
-                        <p>View your health history</p>
+                        <h6>My Profile</h6>
+                        <p>View your patient details</p>
                     </a>
                 </div>
             </div>
@@ -178,5 +161,6 @@
     </main>
 </div>
 
+<script src="../../static/js/patient.js"></script>
 </body>
 </html>

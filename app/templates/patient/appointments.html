@@ -32,30 +32,22 @@
             <h3>Appointment Details</h3>
             <p class="booking-muted">Please provide the details below.</p>
 
-<form id="appointmentForm" novalidate></form>
+<form id="appointmentForm" novalidate>
                 <div class="mb-3">
                     <label for="patientName" class="form-label">Patient Name</label>
                     <input type="text" id="patientName" class="form-control"
-                           placeholder="Enter your full name" required>
+                           placeholder="Loading patient…" readonly>
                 </div>
 
                 <div class="mb-3">
                     <label for="patientEmail" class="form-label">Email Address</label>
                     <input type="email" id="patientEmail" class="form-control"
-                           placeholder="Enter your email" required>
+                           placeholder="Login email" readonly>
                 </div>
 
                 <div class="mb-3">
                     <label for="doctorSelect" class="form-label">Select Doctor</label>
-                    <select id="doctorSelect" class="form-select" required>
-                        <option value="">Choose a doctor</option>
-                        <option value="Dr. Ananya Sharma">Dr. Ananya Sharma - Cardiology</option>
-                        <option value="Dr. Rahul Mehta">Dr. Rahul Mehta - Dermatology</option>
-                        <option value="Dr. Priya Nair">Dr. Priya Nair - Neurology</option>
-                        <option value="Dr. Arjun Rao">Dr. Arjun Rao - Pediatrics</option>
-                        <option value="Dr. Sneha Kapoor">Dr. Sneha Kapoor - Orthopedics</option>
-                        <option value="Dr. Vikram Iyer">Dr. Vikram Iyer - General Medicine</option>
-                    </select>
+                    <select id="doctorSelect" class="form-select" required><option value="">Loading doctors…</option></select>
                 </div>
 
                 <div class="row">
@@ -65,27 +57,18 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label for="appointmentTime" class="form-label">Preferred Time</label>
-                        <select id="appointmentTime" class="form-select" required>
-                            <option value="">Select time</option>
-                            <option>09:00 AM</option>
-                            <option>10:00 AM</option>
-                            <option>11:00 AM</option>
-                            <option>12:00 PM</option>
-                            <option>02:00 PM</option>
-                            <option>03:00 PM</option>
-                            <option>04:00 PM</option>
-                        </select>
+                        <label for="appointmentTime" class="form-label">Available Time</label>
+                        <select id="appointmentTime" class="form-select" required disabled><option value="">Choose doctor and date first</option></select>
                     </div>
                 </div>
 
                 <div class="mb-3">
                     <label for="appointmentReason" class="form-label">Reason for Visit</label>
                     <textarea id="appointmentReason" class="form-control"
-                              rows="3" placeholder="Briefly describe your concern"></textarea>
+                              rows="3" placeholder="Enter a fictional reason for your visit" maxlength="500"></textarea>
                 </div>
 
-                <button type="submit" class="booking-submit">
+                <button type="submit" class="booking-submit" disabled>
 Submit Appointment Request →                </button>
 
 <div id="bookingMessage"

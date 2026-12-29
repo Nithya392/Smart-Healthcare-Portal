@@ -34,17 +34,9 @@
     <div class="doctor-search-panel">
         <input type="text" id="doctorSearch"
                class="form-control"
-               placeholder="Search doctor by name...">
+               placeholder="Search by doctor ID, name or specialization…">
 
-        <select id="specializationFilter" class="form-select">
-            <option value="">All Specializations</option>
-            <option value="Cardiology">Cardiology</option>
-            <option value="Dermatology">Dermatology</option>
-            <option value="Neurology">Neurology</option>
-            <option value="Pediatrics">Pediatrics</option>
-            <option value="Orthopedics">Orthopedics</option>
-            <option value="General Medicine">General Medicine</option>
-        </select>
+        <select id="specializationFilter" class="form-select"><option value="">All Specializations</option></select>
 
         <button type="button" id="searchDoctors" class="btn doctor-search-btn">
             Search Doctors
@@ -53,133 +45,12 @@
 
     <div class="doctors-results-heading">
         <h4>Available Doctors</h4>
-        <span id="doctorCount">6 Doctors Found</span>
+        <span id="doctorCount">Loading doctors…</span>
     </div>
 
     <!-- DOCTOR CARDS -->
-    <div class="row g-4" id="doctorList">
+    <div class="row g-4" id="doctorList"></div>
 
-        <div class="col-md-6 col-lg-4 doctor-item"
-             data-name="Ananya Sharma" data-specialization="Cardiology">
-            <div class="doctor-card">
-                <div class="doctor-profile-icon">👩‍⚕️</div>
-                <span class="availability-tag">Available</span>
-                <h5>Dr. Ananya Sharma</h5>
-                <p class="doctor-specialty">Cardiology</p>
-                <p class="doctor-description">Experienced in heart health and cardiovascular care.</p>
-                <div class="doctor-details">
-                    <span>★ 4.9 Rating</span>
-                    <span>8 Years Experience</span>
-                </div>
-                <div class="doctor-fee">
-                    <span>Consultation Fee</span>
-                    <strong>₹600</strong>
-                </div>
-                <a href="appointments.html" class="btn book-doctor-btn">Book Appointment</a>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 doctor-item"
-             data-name="Rahul Mehta" data-specialization="Dermatology">
-            <div class="doctor-card">
-                <div class="doctor-profile-icon">👨‍⚕️</div>
-                <span class="availability-tag">Available</span>
-                <h5>Dr. Rahul Mehta</h5>
-                <p class="doctor-specialty">Dermatology</p>
-                <p class="doctor-description">Specialist in skin, hair and dermatological conditions.</p>
-                <div class="doctor-details">
-                    <span>★ 4.8 Rating</span>
-                    <span>6 Years Experience</span>
-                </div>
-                <div class="doctor-fee">
-                    <span>Consultation Fee</span>
-                    <strong>₹500</strong>
-                </div>
-                <a href="appointments.html" class="btn book-doctor-btn">Book Appointment</a>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 doctor-item"
-             data-name="Priya Nair" data-specialization="Neurology">
-            <div class="doctor-card">
-                <div class="doctor-profile-icon">👩‍⚕️</div>
-                <span class="availability-tag">Available</span>
-                <h5>Dr. Priya Nair</h5>
-                <p class="doctor-specialty">Neurology</p>
-                <p class="doctor-description">Focused on neurological health and patient care.</p>
-                <div class="doctor-details">
-                    <span>★ 4.9 Rating</span>
-                    <span>10 Years Experience</span>
-                </div>
-                <div class="doctor-fee">
-                    <span>Consultation Fee</span>
-                    <strong>₹700</strong>
-                </div>
-                <a href="appointments.html" class="btn book-doctor-btn">Book Appointment</a>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 doctor-item"
-             data-name="Arjun Rao" data-specialization="Pediatrics">
-            <div class="doctor-card">
-                <div class="doctor-profile-icon">👨‍⚕️</div>
-                <span class="availability-tag">Available</span>
-                <h5>Dr. Arjun Rao</h5>
-                <p class="doctor-specialty">Pediatrics</p>
-                <p class="doctor-description">Providing healthcare for infants and children.</p>
-                <div class="doctor-details">
-                    <span>★ 4.7 Rating</span>
-                    <span>7 Years Experience</span>
-                </div>
-                <div class="doctor-fee">
-                    <span>Consultation Fee</span>
-                    <strong>₹450</strong>
-                </div>
-                <a href="appointments.html" class="btn book-doctor-btn">Book Appointment</a>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 doctor-item"
-             data-name="Sneha Kapoor" data-specialization="Orthopedics">
-            <div class="doctor-card">
-                <div class="doctor-profile-icon">👩‍⚕️</div>
-                <span class="availability-tag">Available</span>
-                <h5>Dr. Sneha Kapoor</h5>
-                <p class="doctor-specialty">Orthopedics</p>
-                <p class="doctor-description">Specialist in bones, joints and musculoskeletal health.</p>
-                <div class="doctor-details">
-                    <span>★ 4.8 Rating</span>
-                    <span>9 Years Experience</span>
-                </div>
-                <div class="doctor-fee">
-                    <span>Consultation Fee</span>
-                    <strong>₹650</strong>
-                </div>
-                <a href="appointments.html" class="btn book-doctor-btn">Book Appointment</a>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 doctor-item"
-             data-name="Vikram Iyer" data-specialization="General Medicine">
-            <div class="doctor-card">
-                <div class="doctor-profile-icon">👨‍⚕️</div>
-                <span class="availability-tag">Available</span>
-                <h5>Dr. Vikram Iyer</h5>
-                <p class="doctor-specialty">General Medicine</p>
-                <p class="doctor-description">Providing general consultations and preventive care.</p>
-                <div class="doctor-details">
-                    <span>★ 4.8 Rating</span>
-                    <span>12 Years Experience</span>
-                </div>
-                <div class="doctor-fee">
-                    <span>Consultation Fee</span>
-                    <strong>₹400</strong>
-                </div>
-                <a href="appointments.html" class="btn book-doctor-btn">Book Appointment</a>
-            </div>
-        </div>
-
-    </div>
 
     <p id="noDoctors" class="text-center mt-5" hidden>
         No doctors found. Try another search.

@@ -38,6 +38,10 @@
         </p>
 
         <form id="registrationForm" novalidate>
+            <div class="mb-3">
+                <label for="registerUsername" class="form-label">Username</label>
+                <input type="text" id="registerUsername" class="form-control" autocomplete="username" maxlength="50" required>
+            </div>
 
             <div class="mb-3">
                 <label for="registerName" class="form-label">
@@ -113,6 +117,11 @@
             </div>
 
             <div class="mb-3">
+                <label for="registerAddress" class="form-label">Address</label>
+                <textarea id="registerAddress" class="form-control" rows="2" autocomplete="street-address" maxlength="500" required></textarea>
+            </div>
+
+            <div class="mb-3">
                 <label for="password" class="form-label">
                     Password
                 </label>
@@ -172,7 +181,7 @@
                        required>
 
                 <label class="form-check-label" for="terms">
-                    I agree to the Terms and Privacy Policy.
+                    I understand this is a local demonstration and will use fictional data only.
                 </label>
             </div>
 
@@ -190,10 +199,7 @@
 
         </form>
 
-        <p class="text-muted small mt-3">
-            Frontend preview: No account or patient data
-            will be stored. Terms and privacy policy are pending.
-        </p>
+        <p class="text-muted small mt-3">Local demonstration only. Do not enter real patient information.</p>
 
         <p class="auth-footer">
             Already have an account?
