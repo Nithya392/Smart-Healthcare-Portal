@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+SQLAlchemy
+PyMySQL
+pydantic
+PyJWT
+pwdlib[argon2]

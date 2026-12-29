@@ -6,3 +6,9 @@ venv/
 instance/
 .pytest_cache/
 .DS_Store
+
+__pycache__/
+*.pyc
+venv/
+.env
+.venv/

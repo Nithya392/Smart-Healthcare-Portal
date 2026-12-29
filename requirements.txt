@@ -3,3 +3,9 @@ Flask-SQLAlchemy
 Flask-Login
 PyMySQL
 python-dotenv
+fastapi
+uvicorn
+SQLAlchemy
+pydantic
+PyJWT
+pwdlib[argon2]
