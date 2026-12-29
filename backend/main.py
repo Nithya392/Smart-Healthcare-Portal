@@ -1,3 +1,4 @@
+﻿from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
@@ -17,6 +18,21 @@ from backend.models.appointment import Appointment
 from backend.models.doctor_schedule import DoctorSchedule
 
 app = FastAPI(title="HealthConnect API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://localhost:5500",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:5500",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 password_hash = PasswordHash.recommended()
 SECRET_KEY = os.getenv("JWT_SECRET") or secrets.token_hex(32)
