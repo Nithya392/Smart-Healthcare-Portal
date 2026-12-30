@@ -1,4 +1,4 @@
-
+﻿
 // =============================================
 // SMARTCARE PATIENT PORTAL
 // Complete Patient JavaScript
@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         attachFeedbackReset(loginForm, message);
 
-        loginForm.addEventListener("submit", function (event) {
+        loginForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
@@ -211,11 +211,37 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            showFeedback(
-                message,
-                "Login details validated. Actual authentication requires backend integration.",
-                "info"
-            );
+            try {
+    const response = await fetch(
+        "http://127.0.0.1:8002/api/auth/login",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email.value.trim(),
+                password: password.value
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.token) {
+        showFeedback(message, "Invalid email or password", "error");
+        return;
+    }
+
+    sessionStorage.setItem("access_token", data.token);
+
+    showFeedback(message, "Login successful!", "success");
+
+    window.location.href = "../patient/dashboard.html";
+
+} catch (error) {
+    showFeedback(message, error.message, "error");
+}
         });
     }
 
@@ -317,7 +343,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        registrationForm.addEventListener("submit", function (event) {
+        registrationForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
@@ -411,11 +437,84 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            showFeedback(
-                message,
-                "Registration details validated successfully. No account has been created. Backend integration is pending.",
-                "success"
-            );
+            const username = document.getElementById("registerUsername");
+const address = document.getElementById("registerAddress");
+
+if (!username || !address) {
+    showFeedback(message, "Registration fields are missing.", "error");
+    return;
+}
+
+if (!username.value.trim() || !address.value.trim()) {
+    showFeedback(message, "Enter username and address.", "error");
+    return;
+}
+
+const birth = new Date(dob.value + "T00:00:00");
+const today = new Date();
+
+let age = today.getFullYear() - birth.getFullYear();
+
+if (
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+     today.getDate() < birth.getDate())
+) {
+    age--;
+}
+
+const button = registrationForm.querySelector('button[type="submit"]');
+button.disabled = true;
+
+try {
+    const response = await fetch(
+        "http://127.0.0.1:8002/register",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username.value.trim(),
+                full_name: name.value.trim(),
+                email: email.value.trim(),
+                phone: phone.value.trim(),
+                age: age,
+                gender: gender.value,
+                password: password.value,
+                address: address.value.trim()
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        showFeedback(
+            message,
+            typeof data.detail === "string"
+                ? data.detail
+                : "Registration failed. Check your details.",
+            "error"
+        );
+        return;
+    }
+
+    showFeedback(
+        message,
+        "Account created successfully!",
+        "success"
+    );
+
+    setTimeout(function () {
+        window.location.href = "login.html";
+    }, 1500);
+
+} catch (error) {
+    showFeedback(message, error.message, "error");
+} finally {
+    button.disabled = false;
+}
         });
     }
 
@@ -489,95 +588,148 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         }
 
-        appointmentForm.addEventListener("submit", function (event) {
+        appointmentForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-            event.preventDefault();
+    const token = sessionStorage.getItem("access_token");
 
-            clearFeedback(appointmentForm, message);
+    if (!token) {
+        window.location.href = "../auth/login.html";
+        return;
+    }
 
-            if (name.value.trim().length < 2) {
+    const reason = appointmentForm.querySelector("textarea");
 
-                showError(
-                    message,
-                    name,
-                    "Please enter the patient's full name."
-                );
+    if (!doctor.value || !date.value || !time.value ||
+        !reason || !reason.value.trim()) {
+        showFeedback(message, "Please complete all fields.", "error");
+        return;
+    }
 
-                return;
+    const button = appointmentForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+
+    try {
+        const headers = {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        };
+
+        const profileResponse = await fetch(
+            "http://127.0.0.1:8002/api/patients/me",
+            { headers }
+        );
+
+        if (!profileResponse.ok) {
+            throw new Error("Unable to load patient. Please log in again.");
+        }
+
+        const patient = await profileResponse.json();
+
+        const response = await fetch(
+            "http://127.0.0.1:8002/api/appointments",
+            {
+                method: "POST",
+                headers,
+                body: JSON.stringify({
+                    patient_id: patient.patient_id,
+                    doctor_id: Number(doctor.value),
+                    appointment_date: date.value,
+                    appointment_time: time.value,
+                    reason: reason.value.trim()
+                })
             }
+        );
 
-            if (!validEmail(email)) {
+        const data = await response.json();
 
-                showError(
-                    message,
-                    email,
-                    "Please enter a valid email address."
-                );
-
-                return;
-            }
-
-            if (!doctor.value) {
-
-                showError(
-                    message,
-                    doctor,
-                    "Please select a doctor."
-                );
-
-                return;
-            }
-
-            if (!date.value || date.value < localDateString()) {
-
-                showError(
-                    message,
-                    date,
-                    "Please select today or a future date."
-                );
-
-                return;
-            }
-
-            if (!time.value) {
-
-                showError(
-                    message,
-                    time,
-                    "Please select an appointment time."
-                );
-
-                return;
-            }
-
-            const selectedDateTime =
-                appointmentDateTime(date.value, time.value);
-
-            if (
-                !selectedDateTime ||
-                Number.isNaN(selectedDateTime.getTime()) ||
-                selectedDateTime <= new Date()
-            ) {
-
-                showError(
-                    message,
-                    time,
-                    "Please select an appointment time in the future."
-                );
-
-                return;
-            }
-
-            showFeedback(
-                message,
-                "Appointment request validated for " +
-                doctor.value + " on " +
-                date.value + " at " +
-                time.value +
-                ". Availability and confirmation require backend integration.",
-                "success"
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === "string"
+                    ? data.detail : "Appointment booking failed."
             );
+        }
+
+        showFeedback(message, "Appointment booked successfully!", "success");
+        await loadSlots();
+
+    } catch (error) {
+        showFeedback(message, error.message, "error");
+    } finally {
+        button.disabled = false;
+    }
+});
+
+async function loadDoctors() {
+    doctor.replaceChildren(new Option("Select Doctor", ""));
+
+    const response = await fetch(
+        "http://127.0.0.1:8002/api/doctors"
+    );
+
+    if (!response.ok) {
+        throw new Error("Unable to load doctors.");
+    }
+
+    const doctors = await response.json();
+
+    doctors.forEach(function (d) {
+        doctor.add(new Option(
+            "Doctor " + d.doctor_id + " - " + d.specialization,
+            d.doctor_id
+        ));
+    });
+}
+
+let slotRequest = 0;
+
+async function loadSlots() {
+    const request = ++slotRequest;
+
+    time.replaceChildren(new Option("Select Available Time", ""));
+
+    if (!doctor.value || !date.value) return;
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8002/api/doctors/" +
+            doctor.value + "/slots?date=" + date.value
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load slots.");
+        }
+
+        const slots = await response.json();
+
+        if (request !== slotRequest) return;
+
+        slots.filter(function (slot) {
+            return slot.availability_status.toLowerCase() === "available";
+        }).forEach(function (slot) {
+            time.add(new Option(
+                slot.start_time + " - " + slot.end_time,
+                slot.start_time
+            ));
         });
+
+        if (time.options.length === 1) {
+            time.options[0].text = "No available slots";
+        }
+
+    } catch (error) {
+        showFeedback(message, error.message, "error");
+    }
+}
+
+doctor.addEventListener("change", loadSlots);
+date.addEventListener("change", loadSlots);
+
+time.replaceChildren(new Option("Select Available Time", ""));
+
+loadDoctors().catch(function (error) {
+    showFeedback(message, error.message, "error");
+});
     }
 
 
@@ -723,7 +875,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const historyList =
         document.getElementById("historyList");
 
-    if (historyList) {
+    if (false && historyList) {
 
         const historySearch =
             document.getElementById("historySearch");
@@ -1028,3 +1180,241 @@ document.addEventListener("DOMContentLoaded", function () {
 // =============================================
 // END OF SMARTCARE PATIENT JAVASCRIPT
 // =============================================
+
+
+
+document.addEventListener("DOMContentLoaded", async function () {
+    const form = document.getElementById("profileForm");
+    if (!form) return;
+
+    const token = sessionStorage.getItem("access_token");
+
+    if (!token) {
+        window.location.href = "../auth/login.html";
+        return;
+    }
+
+    const message = document.getElementById("profileMessage");
+
+    form.querySelectorAll("input, select, textarea, button")
+        .forEach(el => el.disabled = true);
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8002/api/patients/me",
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load profile. Please log in again.");
+        }
+
+        const p = await response.json();
+
+        document.getElementById("profileName").value = p.full_name || "";
+        document.getElementById("profilePhone").value = p.phone || "";
+        document.getElementById("profileGender").value = p.gender || "";
+        document.getElementById("profileAddress").value = p.address || "";
+        document.getElementById("profileEmail").value = p.email || "";
+        document.getElementById("profileDob").value = "";
+        document.getElementById("profileBloodGroup").selectedIndex = -1;
+
+        document.getElementById("profileDisplayName").textContent = p.full_name;
+        document.getElementById("profileHeading").textContent = p.full_name;
+
+        const initials = p.full_name.split(" ")
+            .slice(0, 2).map(w => w.charAt(0)).join("").toUpperCase();
+
+        document.getElementById("profileInitials").textContent = initials;
+        document.getElementById("profileLargeInitials").textContent = initials;
+
+        message.textContent = "Profile loaded successfully. Age: " + p.age + ". Profile editing is not yet supported.";
+        message.hidden = false;
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.hidden = false;
+    }
+});
+
+
+
+document.addEventListener("DOMContentLoaded", async function () {
+    const list = document.getElementById("historyList");
+    if (!list) return;
+
+    const token = sessionStorage.getItem("access_token");
+
+    if (!token) {
+        window.location.href = "../auth/login.html";
+        return;
+    }
+
+    list.replaceChildren();
+
+    const count = document.getElementById("historyCount");
+
+    count.textContent = "Loading appointments...";
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8002/api/appointments/me",
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "../auth/login.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load appointment history.");
+        }
+
+        const appointments = await response.json();
+
+        list.replaceChildren();
+
+        appointments.forEach(function (a) {
+            const card = document.createElement("article");
+            card.className = "history-record";
+
+            const state = a.status.toLowerCase();
+
+            card.dataset.category =
+                state === "completed" ? "completed" :
+                ["cancelled", "canceled"].includes(state) ? "cancelled" :
+                ["pending", "confirmed", "approved"].includes(state) &&
+                new Date(a.appointment_date + "T" + a.appointment_time) >= new Date()
+                ? "upcoming" : "other";
+
+            const info = document.createElement("div");
+            info.className = "history-record-info";
+
+            const title = document.createElement("h5");
+            title.textContent = "Doctor " + a.doctor_id;
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Appointment #" + a.appointment_id +
+                " | " + a.appointment_date +
+                " | " + a.appointment_time;
+
+            const reason = document.createElement("p");
+            reason.textContent = "Reason: " + a.reason;
+
+            const status = document.createElement("p");
+            status.textContent = "Status: " + a.status;
+
+            info.append(title, details, reason, status);
+            card.appendChild(info);
+            list.appendChild(card);
+        });
+
+        count.textContent = appointments.length + " appointments found";
+
+        document.getElementById("historyTotal").textContent =
+            appointments.length;
+
+        document.getElementById("historyCompleted").textContent =
+            appointments.filter(a =>
+                a.status.toLowerCase() === "completed"
+            ).length;
+
+        document.getElementById("historyCancelled").textContent =
+            appointments.filter(a =>
+                ["cancelled", "canceled"].includes(a.status.toLowerCase())
+            ).length;
+
+        document.getElementById("historyUpcoming").textContent =
+            appointments.filter(a =>
+                ["pending", "confirmed", "approved"].includes(a.status.toLowerCase()) &&
+                new Date(a.appointment_date + "T" + a.appointment_time) >= new Date()
+            ).length;
+
+        document.getElementById("historyEmpty").hidden =
+            appointments.length !== 0;
+        list.dispatchEvent(new Event('history-loaded'));
+
+    } catch (error) {
+        list.replaceChildren();
+        count.textContent = error.message;
+    }
+});
+
+
+
+// LIVE APPOINTMENT HISTORY FILTERS
+document.addEventListener("DOMContentLoaded", function () {
+    const list = document.getElementById("historyList");
+    if (!list) return;
+
+    const search = document.getElementById("historySearch");
+    const buttons = document.querySelectorAll(".history-filter");
+    const clear = document.getElementById("clearHistoryFilters");
+
+    let active = "all";
+
+    function applyFilters() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+
+        list.querySelectorAll(".history-record").forEach(card => {
+            const category = card.dataset.category || "";
+            const matchesSearch =
+                card.textContent.toLowerCase().includes(query);
+
+            const matchesFilter =
+                active === "all" || category === active;
+
+            const show = matchesSearch && matchesFilter;
+
+            card.style.display = show ? "" : "none";
+
+            if (show) visible++;
+        });
+
+        document.getElementById("historyCount").textContent =
+            visible + " appointments found";
+
+        document.getElementById("historyEmpty").hidden =
+            visible !== 0;
+    }
+
+    function selectFilter(value) {
+        active = value;
+
+        buttons.forEach(button => {
+            const selected = button.dataset.filter === value;
+            button.classList.toggle("active", selected);
+            button.setAttribute("aria-pressed", String(selected));
+        });
+
+        applyFilters();
+    }
+
+    buttons.forEach(button => {
+        button.addEventListener("click", function () {
+            selectFilter(button.dataset.filter);
+        });
+    });
+
+    search.addEventListener("input", applyFilters);
+
+    clear.addEventListener("click", function () {
+        search.value = "";
+        selectFilter("all");
+    });
+
+    list.addEventListener("history-loaded", applyFilters);
+});
+

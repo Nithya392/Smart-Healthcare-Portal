@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -188,5 +188,79 @@
 </main>
 
 <script src="../../static/js/patient.js"></script>
+<script>
+// LIVE DOCTOR DIRECTORY
+document.addEventListener("DOMContentLoaded", async function () {
+    const list = document.getElementById("doctorList");
+    const count = document.getElementById("doctorCount");
+    const search = document.getElementById("doctorSearch");
+    const filter = document.getElementById("specializationFilter");
+    const empty = document.getElementById("noDoctors");
+
+    list.textContent = "";
+    count.textContent = "Loading doctors...";
+    search.placeholder = "Search doctor ID or specialization...";
+    empty.hidden = true;
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8002/api/doctors"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load doctors");
+        }
+
+        const doctors = await response.json();
+
+        filter.replaceChildren(new Option("All Specializations", ""));
+
+        const specialties = [...new Set(
+            doctors.map(d => d.specialization).filter(Boolean)
+        )];
+
+        specialties.forEach(s => filter.add(new Option(s, s)));
+
+        doctors.forEach(d => {
+            const item = document.createElement("div");
+            item.className = "col-md-6 col-lg-4 doctor-item";
+            item.dataset.name = "Doctor " + d.doctor_id + " " + d.specialization;
+            item.dataset.specialization = d.specialization || "";
+
+            const card = document.createElement("div");
+            card.className = "doctor-card";
+
+            const title = document.createElement("h5");
+            title.textContent = "Doctor " + d.doctor_id;
+
+            const specialty = document.createElement("p");
+            specialty.className = "doctor-specialty";
+            specialty.textContent = d.specialization;
+
+            const department = document.createElement("p");
+            department.textContent = "Department: " + (d.department || "Not specified");
+
+            const button = document.createElement("a");
+            button.className = "btn book-doctor-btn";
+            button.href = "appointments.html";
+            button.textContent = "Book Appointment";
+
+            card.append(title, specialty, department, button);
+            item.appendChild(card);
+            list.appendChild(item);
+        });
+
+        count.textContent = doctors.length + " Doctors Found";
+        empty.hidden = doctors.length !== 0;
+
+        search.dispatchEvent(new Event("input"));
+
+    } catch (error) {
+        count.textContent = "Doctors unavailable";
+        list.textContent = error.message;
+    }
+});
+</script>
 </body>
 </html>
+

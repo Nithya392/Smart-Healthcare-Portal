@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,9 +44,9 @@
             </div>
 
             <div class="patient-avatar">
-                <span>NK</span>
+                <span id="patientInitials">--</span>
                 <div>
-                    <strong>Neha K.</strong>
+                    <strong id="patientName">Loading...</strong>
                     <small>Patient</small>
                 </div>
             </div>
@@ -71,7 +71,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">▣</span>
                     <p>Total Appointments</p>
-                    <h3>08</h3>
+                    <h3>--</h3>
                     <small>All your bookings</small>
                 </div>
             </div>
@@ -80,7 +80,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">◷</span>
                     <p>Upcoming</p>
-                    <h3>02</h3>
+                    <h3>--</h3>
                     <small>Scheduled visits</small>
                 </div>
             </div>
@@ -89,7 +89,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">✓</span>
                     <p>Completed</p>
-                    <h3>05</h3>
+                    <h3>--</h3>
                     <small>Completed visits</small>
                 </div>
             </div>
@@ -98,7 +98,7 @@
                 <div class="stat-card">
                     <span class="stat-icon">♙</span>
                     <p>Medical Records</p>
-                    <h3>03</h3>
+                    <h3>--</h3>
                     <small>Available records</small>
                 </div>
             </div>
@@ -178,5 +178,154 @@
     </main>
 </div>
 
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const token = sessionStorage.getItem("access_token");
+
+    if (!token) {
+        window.location.replace("../auth/login.html");
+        return;
+    }
+
+    document.querySelector(".logout-link")
+        .addEventListener("click", function () {
+            sessionStorage.removeItem("access_token");
+        });
+
+    document.querySelectorAll(".appointment-card")
+        .forEach(function (card) {
+            card.hidden = true;
+        });
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8002/api/patients/me",
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+            sessionStorage.removeItem("access_token");
+            window.location.replace("../auth/login.html");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load patient profile");
+        }
+
+        const patient = await response.json();
+
+        document.getElementById("patientName").textContent =
+            patient.full_name;
+
+        document.getElementById("patientInitials").textContent =
+            patient.full_name.trim().split(/\s+/)
+                .slice(0, 2)
+                .map(word => word.charAt(0).toUpperCase())
+                .join("");
+
+        document.querySelector(".dashboard-header p").textContent =
+            "Welcome back, " + patient.full_name + "!";
+
+    } catch (error) {
+        document.getElementById("patientName").textContent =
+            "Profile unavailable";
+
+        document.querySelector(".dashboard-header p").textContent =
+            error.message;
+    }
+});
+</script>
+<script>
+// LIVE DASHBOARD STATISTICS
+document.addEventListener("DOMContentLoaded", async function () {
+    const token = sessionStorage.getItem("access_token");
+    if (!token) return;
+
+    const cards = document.querySelectorAll(".dashboard-stats .stat-card h3");
+
+    const section = document.querySelector(".appointment-card").parentElement;
+
+    section.querySelectorAll(".appointment-card").forEach(card => card.remove());
+
+    const list = document.createElement("div");
+    list.textContent = "Loading appointments...";
+    section.appendChild(list);
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8002/api/appointments/me",
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load appointments");
+        }
+
+        const appointments = await response.json();
+
+        const upcoming = appointments.filter(a =>
+            ["pending", "confirmed", "approved"].includes(
+                a.status.toLowerCase()
+            ) &&
+            new Date(a.appointment_date + "T" + a.appointment_time) >= new Date()
+        );
+
+        const completed = appointments.filter(a =>
+            a.status.toLowerCase() === "completed"
+        );
+
+        cards[0].textContent = appointments.length;
+        cards[1].textContent = upcoming.length;
+        cards[2].textContent = completed.length;
+        cards[3].textContent = "N/A";
+
+        list.textContent = "";
+
+        if (upcoming.length === 0) {
+            list.textContent = "No upcoming appointments.";
+        }
+
+        upcoming.forEach(a => {
+            const card = document.createElement("div");
+            card.className = "appointment-card";
+
+            const info = document.createElement("div");
+            info.className = "appointment-info";
+
+            const title = document.createElement("h5");
+            title.textContent = "Doctor " + a.doctor_id;
+
+            const details = document.createElement("p");
+            details.textContent = a.appointment_date + " | " + a.appointment_time;
+
+            const reason = document.createElement("p");
+            reason.textContent = a.reason;
+
+            const status = document.createElement("span");
+            status.className = "status-badge";
+            status.textContent = a.status;
+
+            info.append(title, details, reason);
+            card.append(info, status);
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        list.textContent = error.message;
+    }
+});
+</script>
 </body>
 </html>
+
+
